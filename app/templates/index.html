@@ -1,0 +1,29 @@
+{% extends "bootstrap/base.html" %}
+{% block title %}TravelExplorer{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">TravelExplorer</h1>
+    <p class="text-center mb-5">Enter your travel details to discover destinations within your budget.</p>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="departure" class="form-label">Departure City</label>
+                    <input type="text" class="form-control" id="departure" name="departure" value="New York" required>
+                </div>
+                <div class="mb-3">
+                    <label for="date" class="form-label">Travel Date</label>
+                    <input type="date" class="form-control" id="date" name="date" value="{{ date.today().strftime('%Y-%m-%d') }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="budget" class="form-label">Budget (USD)</label>
+                    <input type="number" class="form-control" id="budget" name="budget" min="100" value="1000" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Explore Destinations</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

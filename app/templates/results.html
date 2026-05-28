@@ -1,0 +1,43 @@
+{% extends "bootstrap/base.html" %}
+{% block title %}Results - TravelExplorer{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Destinations within ${{ "{:,.2f}".format(budget) }} from {{ departure }}</h1>
+    <p class="text-center mb-4">Travel Date: {{ date }}</p>
+    
+    <div class="row mb-4">
+        <div class="col-md-6 offset-md-3">
+            <div class="btn-group w-100" role="group">
+                <a href="{{ url_for('results', departure=departure, date=date, budget=budget, sort='price') }}" class="btn btn-outline-primary {% if sort_by == 'price' %}active{% endif %}">Price</a>
+                <a href="{{ url_for('results', departure=departure, date=date, budget=budget, sort='continent') }}" class="btn btn-outline-primary {% if sort_by == 'continent' %}active{% endif %}">Continent</a>
+                <a href="{{ url_for('results', departure=departure, date=date, budget=budget, sort='country') }}" class="btn btn-outline-primary {% if sort_by == 'country' %}active{% endif %}">Country</a>
+                <a href="{{ url_for('results', departure=departure, date=date, budget=budget, sort='climate') }}" class="btn btn-outline-primary {% if sort_by == 'climate' %}active{% endif %}">Climate</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for destination in destinations %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ destination.image_url }}" class="card-img-top" alt="{{ destination.name }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ destination.name }}</h5>
+                    <p class="card-text">
+                        <strong>Continent:</strong> {{ destination.continent }}<br>
+                        <strong>Country:</strong> {{ destination.country }}<br>
+                        <strong>Climate:</strong> {{ destination.climate }}<br>
+                        <strong>From:</strong> ${{ "{:,.2f}".format(destination.min_price) }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">New Search</a>
+    </div>
+</div>
+{% endblock %}
